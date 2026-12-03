@@ -5,9 +5,9 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 # Changelog
 
-## Unreleased
+## 15.1.1+3.5.35
 
-- create `etcd_bin_dir` when it is not the default `/usr/local/bin`. The condition compared the variable with both spellings of the default, so the task never ran and a custom binary directory was not created.
+- fix create `etcd_bin_dir` when it is not the default `/usr/local/bin`. The condition compared the variable with both spellings of the default, so the task never ran and a custom binary directory was not created.
 
 ## 15.1.0+3.5.35
 
