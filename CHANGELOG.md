@@ -5,6 +5,10 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 # Changelog
 
+## Unreleased
+
+- create `etcd_bin_dir` when it is not the default `/usr/local/bin`. The condition compared the variable with both spellings of the default, so the task never ran and a custom binary directory was not created.
+
 ## 15.1.0+3.5.35
 
 - update etcd to `v3.5.35`. See the [etcd 3.5 changelog](https://github.com/etcd-io/etcd/blob/main/CHANGELOG/CHANGELOG-3.5.md) before upgrading.

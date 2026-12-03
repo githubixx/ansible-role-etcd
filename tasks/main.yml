@@ -53,8 +53,8 @@
 
 - name: Create etcd bin directory
   when:
-    - etcd_bin_dir == "/usr/local/bin"
-    - etcd_bin_dir == "/usr/local/bin/"
+    - etcd_bin_dir != "/usr/local/bin"
+    - etcd_bin_dir != "/usr/local/bin/"
   ansible.builtin.file:
     state: directory
     path: "{{ etcd_bin_dir }}"
