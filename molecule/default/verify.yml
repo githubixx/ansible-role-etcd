@@ -7,6 +7,7 @@
   strategy: linear
   vars:
     verify_etcd_version: "{{ etcd_version | default('3.5.35') }}"
+    verify_etcd_bin_dir: "{{ etcd_bin_dir | default('/usr/local/bin') }}"
     verify_etcd_conf_dir: "{{ etcd_conf_dir | default('/etc/etcd') }}"
     verify_etcd_client_port: "{{ etcd_client_port | default('2379') }}"
     verify_etcd_peer_port: "{{ etcd_peer_port | default('2380') }}"
@@ -34,7 +35,7 @@
     - name: Get etcdctl version
       ansible.builtin.command:
         argv:
-          - etcdctl
+          - "{{ (verify_etcd_bin_dir, 'etcdctl') | path_join }}"
           - version
       register: etcdctl_version_output
       changed_when: false
@@ -48,7 +49,7 @@
     - name: Check local etcd endpoint health
       ansible.builtin.command:
         argv:
-          - etcdctl
+          - "{{ (verify_etcd_bin_dir, 'etcdctl') | path_join }}"
           - "--endpoints=https://localhost:{{ verify_etcd_client_port }}"
           - "--cacert={{ verify_etcd_conf_dir }}/ca-etcd.pem"
           - "--cert={{ verify_etcd_conf_dir }}/cert-etcd-server.pem"
@@ -69,7 +70,7 @@
     - name: Get etcd cluster membership
       ansible.builtin.command:
         argv:
-          - etcdctl
+          - "{{ (verify_etcd_bin_dir, 'etcdctl') | path_join }}"
           - "--endpoints=https://localhost:{{ verify_etcd_client_port }}"
           - "--cacert={{ verify_etcd_conf_dir }}/ca-etcd.pem"
           - "--cert={{ verify_etcd_conf_dir }}/cert-etcd-server.pem"

@@ -6,3 +6,6 @@ etcd_user_uid: "901"
 etcd_group_gid: "900"
 etcd_user_system: false
 etcd_user_home: "/home/etcd"
+etcd_bin_dir: "/opt/etcd-test/bin"
+etcd_bin_dir_user: "root"
+etcd_bin_dir_group: "root"
